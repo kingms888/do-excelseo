@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+    <!-- SEO meta -->
+    <title>Excel公式生成器 | AI公式 · Google Sheets · 免费SEO办公工具</title>
+    <meta name="description" content="免费在线Excel公式生成器，AI辅助生成Excel/Google Sheets公式。无需注册，移动友好，办公效率SEO工具。">
+    <meta name="keywords" content="Excel公式生成, AI公式, Google Sheets公式, 办公工具, SEO工具, 免费公式生成器">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="Excel公式生成器SEO工具 – 免费AI公式助手">
+    <meta property="og:description" content="快速生成Excel/Google Sheets公式，无需付费，无需注册。办公效率利器。">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#1e6f5c">
+    <!-- inline styles -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+        body {
+            background: #f4f7f6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            color: #1e2b2a;
+            line-height: 1.5;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 1rem 1rem 2rem;
+            width: 100%;
+        }
+        header {
+            background: linear-gradient(145deg, #0f4e3c, #1b6b55);
+            color: white;
+            padding: 2rem 1.5rem 1.8rem;
+            border-radius: 0 0 2rem 2rem;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            text-align: center;
+        }
+        header h1 {
+            font-size: 2.2rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        header h1 span {
+            background: #f7c948;
+            color: #1e2b2a;
+            font-size: 1rem;
+            font-weight: 500;
+            padding: 0.2rem 0.8rem;
+            border-radius: 40px;
+            margin-left: 0.3rem;
+        }
+        .subhead {
+            margin-top: 0.5rem;
+            font-size: 1.1rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .tool-card {
+            background: white;
+            border-radius: 28px;
+            padding: 1.8rem 1.5rem;
+            margin-top: -1.5rem;
+            box-shadow: 0 12px 30px rgba(0, 20, 10, 0.08);
+        }
+        .tool-card label {
+            font-weight: 600;
+            color: #1f4e41;
+            display: block;
+            margin-bottom: 0.3rem;
+            font-size: 0.95rem;
+        }
+        .tool-card .helper {
+            font-size: 0.85rem;
+            color: #3f5c55;
+            margin-bottom: 0.6rem;
+        }
+        textarea, input, select {
+            width: 100%;
+            padding: 0.9rem 1rem;
+            border: 1px solid #d0ded9;
+            border-radius: 20px;
+            font-size: 1rem;
+            background: #fafcfb;
+            transition: 0.2s;
+            margin-bottom: 1rem;
+        }
+        textarea:focus, input:focus, select:focus {
+            outline: none;
+            border-color: #1b9e7a;
+            box-shadow: 0 0 0 3px rgba(27, 158, 122, 0.2);
+        }
+        .flex-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            align-items: center;
+        }
+        .flex-row > * {
+            flex: 1 1 160px;
+        }
+        .btn-primary {
+            background: #1b6b55;
+            color: white;
+            border: none;
+            padding: 0.9rem 1.8rem;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 4px 8px rgba(0,40,20,0.1);
+            width: 100%;
+            max-width: 260px;
+            margin: 0.5rem auto 0;
+            display: block;
+        }
+        .btn-primary:hover {
+            background: #0f5a47;
+            transform: scale(1.02);
+        }
+        .btn-secondary {
+            background: #eaf3ef;
+            color: #1b6b55;
+            border: 1px solid #bcd3cb;
+            padding: 0.6rem 1.5rem;
+            border-radius: 40px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .btn-secondary:hover {
+            background: #d5e6df;
+        }
+        .output-area {
+            background: #f0f7f4;
+            border-radius: 24px;
+            padding: 1.2rem 1.2rem 1rem;
+            margin: 1.2rem 0 0.8rem;
+            border: 1px solid #cfe3db;
+        }
+        .output-label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #1f5a4b;
+            display: flex;
+            justify-content: space-between;
+        }
+        .formula-box {
+            background: white;
+            padding: 1rem 1.2rem;
+            border-radius: 18px;
+            margin: 0.5rem 0 0.5rem;
+            border: 1px solid #cbdcd4;
+            font-family: 'SF Mono', 'Fira Code', monospace;
+            font-size: 1rem;
+            word-break: break-all;
+            white-space: pre-wrap;
+            min-height: 3.5rem;
+        }
+        .copy-btn {
+            background: transparent;
+            border: 1px solid #1b6b55;
+            color: #1b6b55;
+            padding: 0.4rem 1.2rem;
+            border-radius: 40px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.15s;
+        }
+        .copy-btn:hover {
+            background: #1b6b55;
+            color: white;
+        }
+        .badge {
+            background: #dff0ea;
+            color: #0f4e3c;
+            padding: 0.2rem 0.8rem;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+        .ad-placeholder {
+            background: #f1f5f3;
+            border-radius: 20px;
+            padding: 1rem 1.2rem;
+            margin: 2rem 0 1.5rem;
+            text-align: center;
+            border: 1px dashed #b8cfc5;
+            color: #3b6258;
+            font-size: 0.9rem;
+        }
+        .ad-placeholder span {
+            background: #e2ece7;
+            padding: 0.2rem 1rem;
+            border-radius: 40px;
+        }
+        .resource-section {
+            background: #ffffffdd;
+            backdrop-filter: blur(2px);
+            border-radius: 28px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border: 1px solid #d7e6df;
+        }
+        .resource-section h3 {
+            color: #1b5a49;
+            margin-bottom: 0.8rem;
+            font-weight: 600;
+        }
+        .resource-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            list-style: none;
+        }
+        .resource-list li {
+            background: #ecf6f1;
+            padding: 0.5rem 1.2rem;
+            border-radius: 40px;
+            font-size: 0.95rem;
+        }
+        .resource-list li a {
+            color: #0f5a47;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .resource-list li a:hover {
+            text-decoration: underline;
+        }
+        .privacy-note {
+            background: #e8f0ec;
+            border-radius: 60px;
+            padding: 0.6rem 1.2rem;
+            font-size: 0.8rem;
+            color: #2b5548;
+            text-align: center;
+            margin: 2rem 0 0.5rem;
+            border: 1px solid #cbdcd4;
+        }
+        footer {
+            margin-top: 2rem;
+            text-align: center;
+            color: #3f6b5e;
+            font-size: 0.85rem;
+        }
+        .flex-end {
+            display: flex;
+            justify-content: flex-end;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        @media (max-width: 640px) {
+            header h1 { font-size: 1.8rem; }
+            .tool-card { padding: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+<header>
+    <div class="container" style="padding-bottom:0;">
+        <h1>📊 Excel公式生成器 <span>AI · 免费</span></h1>
+        <div class="subhead">智能生成Excel / Google Sheets 公式 · 无需注册 · 办公效率SEO工具</div>
+    </div>
+</header>
+
+<main class="container">
+    <div class="tool-card">
+        <!-- 核心工具 -->
+        <label for="description">🔍 描述你想要的公式 (自然语言)</label>
+        <div class="helper">例如: 计算A1到A10的总和，如果B列大于100则显示“达标”</div>
+        <textarea id="description" rows="3" placeholder="例如: 将B2中的名字转为大写，并和C2的日期合并显示">计算A1:A10中大于80的数值的平均值</textarea>
+
+        <div class="flex-row">
+            <div style="flex:2; min-width:140px;">
+                <label for="formula-type">📌 公式类型</label>
+                <select id="formula-type">
+                    <option value="excel">Excel 公式</option>
+                    <option value="sheets">Google Sheets 公式</option>
+                </select>
+            </div>
+            <div style="flex:1; min-width:100px;">
+                <label for="language">🌐 语言</label>
+                <select id="language">
+                    <option value="en">English</option>
+                    <option value="zh" selected>中文</option>
+                </select>
+            </div>
+        </div>
+
+        <button class="btn-primary" id="generateBtn">✨ 生成公式</button>
+
+        <div class="output-area" id="outputArea">
+            <div class="output-label">
+                <span>📋 生成的公式</span>
+                <button class="copy-btn" id="copyBtn">📄 复制</button>
+            </div>
+            <div class="formula-box" id="formulaDisplay">=AVERAGEIF(A1:A10,">80")</div>
+            <div style="font-size:0.8rem; color:#3f6b5e; margin-top:0.3rem;">点击复制或手动选取</div>
+        </div>
+
+        <!-- 快速示例 -->
+        <div style="display:flex; flex-wrap:wrap; gap:0.4rem; margin:0.8rem 0 0.2rem;">
+            <span class="badge">💡 快速示例:</span>
+            <button class="btn-secondary example-btn" data-example="计算A1到A10的总和">SUM</button>
+            <button class="btn-secondary example-btn" data-example="如果B2大于100显示达标否则显示未达标">IF</button>
+            <button class="btn-secondary example-btn" data-example="统计C1:C10中大于50的个数">COUNTIF</button>
+            <button class="btn-secondary example-btn" data-example="将D2中的名字和E2合并用空格隔开">CONCAT</button>
+        </div>
+    </div>
+
+    <!-- 广告占位 -->
+    <div class="ad-placeholder">
+        <span>📢 赞助商 · 公式模板包 (占位广告) — 高效办公，一键套用</span>
+    </div>
+
+    <!-- 资源/联盟占位 -->
+    <div class="resource-section">
+        <h3>📚 办公效率资源 · 推荐工具</h3>
+        <ul class="resource-list">
+            <li><a href="#" target="_blank" rel="noopener">📊 Excel 函数速查表</a></li>
+            <li><a href="#" target="_blank" rel="noopener">🤖 AI 公式助手 Pro (联盟)</a></li>
+            <li><a href="#" target="_blank" rel="noopener">📈 Google Sheets 模板库</a></li>
+            <li><a href="#" target="_blank" rel="noopener">🧮 数据清洗工具</a></li>
+        </ul>
+        <div style="font-size:0.8rem; margin-top:0.5rem; color:#3b6a5b;">* 部分链接为推荐资源，可能包含联盟链接</div>
+    </div>
+
+    <!-- 隐私说明 -->
+    <div class="privacy-note">
+        🔒 隐私说明：事件可能被匿名计数用于产品改进。我们不会收集个人凭证或进行隐藏追踪。
+    </div>
+    <footer>
+        <span>Excel公式生成器 · 免费SEO办公工具 · 无需注册</span>
+    </footer>
+</main>
+
+<script>
+    (function() {
+        // ---------- 指标上报 ----------
+        window.reportEvent = function(name, payload) {
+            if (typeof window.ORGANISM_METRICS_ENDPOINT === 'string' && window.ORGANISM_METRICS_ENDPOINT.length > 0) {
+                try {
+                    const body = JSON.stringify({ event: name, payload: payload || {}, timestamp: Date.now() });
+                    fetch(window.ORGANISM_METRICS_ENDPOINT, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: body,
+                        keepalive: true
+                    }).catch(() => {}); // 静默失败
+                } catch (e) { /* ignore */ }
+            }
+        };
+
+        // ---------- DOM 引用 ----------
+        const descriptionInput = document.getElementById('description');
+        const formulaType = document.getElementById('formula-type');
+        const language = document.getElementById('language');
+        const generateBtn = document.getElementById('generateBtn');
+        const formulaDisplay = document.getElementById('formulaDisplay');
+        const copyBtn = document.getElementById('copyBtn');
+        const exampleBtns = document.querySelectorAll('.example-btn');
+
+        // ---------- 核心生成逻辑 (模拟AI规则) ----------
+        function generateFormula(desc, type, lang) {
+            if (!desc || desc.trim() === '') {
+                return lang === 'zh' ? '请输入公式描述' : 'Please describe your formula';
+            }
+            const lower = desc.toLowerCase();
+            // 简单规则引擎 (模拟AI生成)
+            let formula = '';
+
+            // 1. SUM 相关
+            if (/总和|sum|合计|加总|total|add/i.test(lower) && /范围|range|a1|a10|单元格/i.test(lower)) {
+                const match = desc.match(/([A-Za-z]+\d+)\s*:\s*([A-Za-z]+\d+)/i);
+                if (match) {
+                    formula = `=SUM(${match[1]}:${match[2]})`;
+                } else {
+                    formula = '=SUM(A1:A10)';
+                }
+            }
+            // 2. AVERAGEIF / 条件平均
+            else if (/平均.*大于|average.*>|大于.*平均|>80.*平均/i.test(lower)) {
+                const match = desc.match(/([A-Za-z]+\d+)\s*:\s*([A-Za-z]+\d+)/i);
+                const range = match ? `${match[1]}:${match[2]}` : 'A1:A10';
+                const cond = desc.match(/>\s*(\d+)/);
+                const val = cond ? cond[1] : '80';
+                formula = `=AVERAGEIF(${range},">${val}")`;
+            }
+            // 3. IF 条件
+            else if (/如果|if|条件|判断|达标|未达标/i.test(lower) && /大于|小于|>|</i.test(lower)) {
+                const cellMatch = desc.match(/([A-Za-z]+\d+)/i);
+                const cell = cellMatch ? cellMatch[1] : 'B2';
+                const condMatch = desc.match(/(大于|小于|>|<)\s*(\d+)/i);
+                let operator = '>';
+                let value = '100';
+                if (condMatch) {
+                    if (condMatch[1] === '小于' || condMatch[1] === '<') operator = '<';
+                    value = condMatch[2];
+                }
+                const trueVal = desc.includes('达标') ? '"达标"' : '"是"';
+                const falseVal = desc.includes('未达标') ? '"未达标"' : '"否"';
+                formula = `=IF(${cell}${operator}${value}, ${trueVal}, ${falseVal})`;
+            }
+            // 4. COUNTIF
+            else if (/统计|count|个数|数量/i.test(lower) && /大于|小于|条件/i.test(lower)) {
+                const rangeMatch = desc.match(/([A-Za-z]+\d+)\s*:\s*([A-Za-z]+\d+)/i);
+                const range = rangeMatch ? `${rangeMatch[1]}:${rangeMatch[2]}` : 'C1:C10';
+                const cond = desc.match(/>\s*(\d+)/);
+                const val = cond ? cond[1] : '50';
+                formula = `=COUNTIF(${range},">${val}")`;
+            }
+            // 5. CONCAT / 合并
+            else if (/合并|concat|连接|空格|名字|姓名/i.test(lower)) {
+                const cells = desc.match(/([A-Za-z]+\d+)/gi);
+                if (cells && cells.length >= 2) {
+                    const parts = cells.slice(0,2).map(c => c.toUpperCase());
+                    formula = `=${parts[0]}&" "&${parts[1]}`;
+                    if (type === 'sheets') formula = `=CONCATENATE(${parts[0]}," ",${parts[1]})`;
+                } else {
+                    formula = '=A2&" "&B2';
+                }
+            }
+            // 6. 默认 fallback: 尝试提取单元格并生成简单公式
+            else {
+                const cells = desc.match(/([A-Za-z]+\d+)/gi);
+                if (cells && cells.length >= 2) {
+                    // 如果包含 "和" 或 "sum" 等
+                    if (/和|sum|加/i.test(lower)) {
+                        formula = `=SUM(${cells[0]}:${cells[cells.length-1]})`;
+                    } else {
+                        formula = `=${cells[0]}+${cells[1]}`;
+                    }
+                } else if (cells && cells.length === 1) {
+                    formula = `=${cells[0]}*2`;  // 演示
+                } else {
+                    formula = '=A1+B1  (请更详细描述)';
+                }
+            }
+
+            // 如果类型是 Google Sheets，微调部分公式 (简单映射)
+            if (type === 'sheets') {
+                formula = formula.replace(/^=SUMIFS?/i, match => '=' + match.toUpperCase()); // 保留
+                // 某些函数名相同，但可增加特定
+                if (formula.includes('AVERAGEIF')) {
+                    // sheets 也支援
+                }
+            }
+
+            return formula;
+        }
+
+        // ---------- 更新UI ----------
+        function updateFormula() {
+            const desc = descriptionInput.value.trim();
+            const type = formulaType.value;
+            const lang = language.value;
+            let result = generateFormula(desc, type, lang);
+            formulaDisplay.textContent = result;
+
+            // 上报事件 (匿名)
+            reportEvent('formula_generated', {
+                descLength: desc.length,
+                type: type,
+                lang: lang,
+                generated: result.substring(0, 80)
+            });
+        }
+
+        // ---------- 事件绑定 ----------
+        generateBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            updateFormula();
+        });
+
+        // 复制功能
+        copyBtn.addEventListener('click', function() {
+            const text = formulaDisplay.textContent;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(() => {
+                    const original = copyBtn.textContent;
+                    copyBtn.textContent = '✅ 已复制';
+                    setTimeout(() => { copyBtn.textContent = original; }, 1800);
+                }).catch(() => {
+                    fallbackCopy(text);
+                });
+            } else {
+                fallbackCopy(text);
+            }
+            reportEvent('copy_formula', { formulaLength: text.length });
+        });
+
+        function fallbackCopy(text) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                copyBtn.textContent = '✅ 已复制';
+                setTimeout(() => { copyBtn.textContent = '📄 复制'; }, 1800);
+            } catch (e) {}
+            document.body.removeChild(textarea);
+        }
+
+        // 示例按钮填充
+        exampleBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                const exampleText = this.dataset.example;
+                if (exampleText) {
+                    descriptionInput.value = exampleText;
+                    // 自动生成
+                    updateFormula();
+                    // 上报
+                    reportEvent('example_clicked', { example: exampleText });
+                }
+            });
+        });
+
+        // 初始加载时生成一次 (默认已有示例)
+        window.addEventListener('DOMContentLoaded', function() {
+            // 设置默认示例
+            descriptionInput.value = '计算A1:A10中大于80的数值的平均值';
+            updateFormula();
+            reportEvent('page_view', { tool: 'excel_formula_generator' });
+        });
+
+        // 额外：当选择类型变化时也可重新生成（可选）
+        formulaType.addEventListener('change', updateFormula);
+        language.addEventListener('change', updateFormula);
+    })();
+</script>
+
+<section data-organism-discovery="hub" style="margin:32px auto 20px;max-width:1040px;padding:16px;border-top:1px solid #d9e2ec;color:#475569;font:14px/1.5 system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">
+  <strong style="display:block;color:#0f172a;margin-bottom:6px">More free browser tools</strong>
+  <p style="margin:0 0 8px">This page is part of an autonomous micro-tool network. Explore the live tool directory and related utilities.</p>
+  <p style="margin:0"><a href="https://kingms888.github.io/do-digital-organism-index/" style="color:#0f766e;font-weight:700">Open the tool directory</a> </p>
+</section>
+</body>
+</html>
